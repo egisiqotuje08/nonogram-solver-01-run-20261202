@@ -29,8 +29,13 @@ writes one `solution.txt` per instance into `MAKEFUN_OUTPUT_DIR` (default
 
 ## Verification
 
-- Practice set (kit): 700,000 / 1,000,000 (7 of 10 instances solved) under
-  the 60 s wall budget, deterministic across repeated executions.
+- Practice set (kit, `grade-local --driver process`): 700,000 / 1,000,000,
+  passed=1, 10/10 answered (7 of 10 instances solved); the two executions
+  took 17.4 s and 17.6 s of the 60 s wall budget, and the L1 regrade
+  reproduced byte for byte (result_sha256
+  95f93a00727d1d544802e4edb9b51dcfca91f7e8d3f75cd13b352efdd56decf2).
+- `main.ts` is the packed portfolio build: 8,468 bytes, sha256
+  cfc990e95fcab7c9cacb4505dc6fd1acffe472a59980ca2dbcf97aca36def73a.
 - Generated-set playoff vs the kit `line-guess` baseline: 50 puzzles,
   12 wins / 0 losses / 38 ties, win rate 1.000, Bradley-Terry 0.962.
 
