@@ -31,15 +31,17 @@ writes one `solution.txt` per instance into `MAKEFUN_OUTPUT_DIR` (default
 
 - Practice set (kit, `grade-local --driver docker`): 800,000 / 1,000,000,
   passed=1, 10/10 answered (8 of 10 instances solved); execution walls
-  51.8 s / 50.5 s of the 60 s budget, and the L1 regrade reproduced byte
+  32.8 s / 32.7 s of the 60 s budget, and the L1 regrade reproduced byte
   for byte (result_sha256
-  8e2f1f0093c7f738797f1f5619219b3ea69df7843976f8ed72897bc62ef5a6f6).
-  An earlier 800,000 build timed out on the server at 60.02 s; this build
-  cuts measured CPU by 12.7% with byte-identical output (NW-unrolled
-  bitset steps, fused change detection, O(1) reason lookup).
+  deb4f1353355db313f5310392cdafc98d4c808ac5166a5df8d71b2b6de5fe605).
+  Earlier 800,000 builds timed out on the server at 60.02 s and 60.01 s
+  (the server runs ~20% slower than the grading host); this build cuts
+  measured CPU by 45.8% against the first submitted build with
+  byte-identical output (NW-unrolled bitset steps, fused change
+  detection, O(1) reason lookup, integer-hash explanation cache).
 - `main.ts` is the packed portfolio build (BUDGET=35 work units, binary-search
-  explanation shrink, allocation-lean hot loops): 9,190 bytes, sha256
-  5f16d4968a6556097a7cc0242ca4917f6d3578e34831f047ff473b49ba16961e.
+  explanation shrink, allocation-lean hot loops): 9,446 bytes, sha256
+  6fceb19fb17457e55abfe56c47892d65aa6d6803f7c897bd1d8e15fef4ef01b4.
 - Generated-set playoff vs the kit `line-guess` baseline: 50 puzzles,
   12 wins / 0 losses / 38 ties, win rate 1.000, Bradley-Terry 0.962.
 
