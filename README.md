@@ -29,13 +29,15 @@ writes one `solution.txt` per instance into `MAKEFUN_OUTPUT_DIR` (default
 
 ## Verification
 
-- Practice set (kit, `grade-local --driver process`): 700,000 / 1,000,000,
-  passed=1, 10/10 answered (7 of 10 instances solved); the two executions
-  took 17.4 s and 17.6 s of the 60 s wall budget, and the L1 regrade
-  reproduced byte for byte (result_sha256
-  95f93a00727d1d544802e4edb9b51dcfca91f7e8d3f75cd13b352efdd56decf2).
-- `main.ts` is the packed portfolio build: 8,468 bytes, sha256
-  cfc990e95fcab7c9cacb4505dc6fd1acffe472a59980ca2dbcf97aca36def73a.
+- Practice set (kit, `grade-local --driver docker`, two independent grades):
+  800,000 / 1,000,000, passed=1, 10/10 answered (8 of 10 instances solved);
+  execution walls 58.4 s / 55.7 s and 57.5 s / 56.1 s of the 60 s budget on a
+  shared grading host, and the L1 regrade reproduced byte for byte
+  (result_sha256
+  c7e9e4be1e9e55f24126b341393e04cade18d7b37f0f92042490a3aa257b85e4).
+- `main.ts` is the packed portfolio build (BUDGET=35 work units, binary-search
+  explanation shrink, allocation-lean hot loops): 8,610 bytes, sha256
+  af193b2e0317e92caa0bf0d5427a53774436b227e9c67e996feca4795eb327ae.
 - Generated-set playoff vs the kit `line-guess` baseline: 50 puzzles,
   12 wins / 0 losses / 38 ties, win rate 1.000, Bradley-Terry 0.962.
 
