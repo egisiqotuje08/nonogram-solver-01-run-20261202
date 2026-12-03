@@ -1,1 +1,384 @@
-import{brotliDecompressSync}from'node:zlib';import{createRequire}from'node:module';const __r=createRequire(import.meta.url);const{mkdirSync,readdirSync,readFileSync,writeFileSync}=__r('node:fs');const{join}=__r('node:path');eval(brotliDecompressSync(Buffer.from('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','base64')).toString())
+import {mkdirSync, readdirSync, readFileSync, writeFileSync} from 'node:fs';
+import {join} from 'node:path';
+// Solver7: allocation-free BP, focused LS, global work budget, LNS exact finish.
+function makeTrans(clue){
+  const m=clue.length, off=[]; let s=0;
+  for(const c of clue){off.push(s); s+=c+1;}
+  const S=s+1, FIN=s;
+  const t0=new Int32Array(S).fill(-1), t1=new Int32Array(S).fill(-1);
+  const st=(j,r)=> j<m? off[j]+r : FIN;
+  for(let j=0;j<m;j++){const c=clue[j];
+    for(let r=0;r<=c;r++){const cur=off[j]+r;
+      if(r===0){t0[cur]=cur; t1[cur]=off[j]+1;}
+      else if(r<c){t1[cur]=off[j]+r+1;}
+      else {t0[cur]=st(j+1,0);}}}
+  t0[FIN]=FIN;
+  const acc=new Uint8Array(S); acc[FIN]=1;
+  if(m>0) acc[off[m-1]+clue[m-1]]=1;
+  const W=(S+31)>>5;
+  const accMask=new Uint32Array(W);
+  for(let s2=0;s2<S;s2++) if(acc[s2]) accMask[s2>>5]|=1<<(s2&31);
+  const pred0=Array.from({length:S},()=>[]), pred1=Array.from({length:S},()=>[]);
+  for(let s2=0;s2<S;s2++){if(t0[s2]>=0)pred0[t0[s2]].push(s2); if(t1[s2]>=0)pred1[t1[s2]].push(s2);}
+  return {t0,t1,acc,S,W,accMask,pred0,pred1};
+}
+class Solver7{
+  constructor(w,h,rows,cols){
+    this.w=w;this.h=h;this.rows=rows;this.cols=cols;
+    this.lines=[];
+    for(let r=0;r<h;r++){const cells=new Int32Array(w);for(let c=0;c<w;c++)cells[c]=r*w+c;this.lines.push({cells,...makeTrans(rows[r]),n:w});}
+    for(let c=0;c<w;c++){const cells=new Int32Array(h);for(let r=0;r<h;r++)cells[r]=r*w+c;this.lines.push({cells,...makeTrans(cols[c]),n:h});}
+    this.cellLines=Array.from({length:w*h},()=>[]);
+    this.lines.forEach((L,li)=>{for(const ci of L.cells)this.cellLines[ci].push(li);});
+    this.maxS=Math.max(...this.lines.map(L=>L.S));
+    this.maxN=Math.max(w,h);
+    this.maxW=Math.max(...this.lines.map(L=>L.W));
+    this.Fm=new Uint32Array((this.maxN+1)*this.maxW);
+    this.Bm=new Uint32Array((this.maxN+1)*this.maxW);
+    this.tmp=new Uint32Array(this.maxW);
+    this.ff=new Float64Array((this.maxN+1)*this.maxS);
+    this.bb=new Float64Array((this.maxN+1)*this.maxS);
+    this.fi=new Int32Array((this.maxN+1)*this.maxS);
+    this.bi=new Int32Array((this.maxN+1)*this.maxS);
+    this.actF=new Int32Array((this.maxN+1)*this.maxS);
+    this.actFc=new Int32Array(this.maxN+1);
+    this.actB=new Int32Array((this.maxN+1)*this.maxS);
+    this.actBc=new Int32Array(this.maxN+1);
+    this.seen=new Int32Array(this.maxS);
+    this.seenMark=0;
+    this.stats={bpIters:0,lineExact:0,lineCost:0,lineRatios:0,dfsNodes:0,lsSteps:0,lns:0};
+    this.rm=new Float64Array(w*h); this.cm=new Float64Array(w*h);
+    this.work=0;
+  }
+  lineExact(li,g,fixes){
+    this.stats.lineExact++; this.work+=0.02;
+    const L=this.lines[li],{cells,W,t0,t1,pred0,pred1,accMask,n}=L,F=this.Fm,B=this.Bm;
+    for(let w2=0;w2<W;w2++)F[w2]=0; F[0]=1;
+    for(let i=0;i<n;i++){const v=g[cells[i]]; const base=i*W, nb=(i+1)*W;
+      for(let w2=0;w2<W;w2++)F[nb+w2]=0;
+      for(let wi=0;wi<W;wi++){let word=F[base+wi];
+        while(word){const bit=word&-word; const s=wi*32+(31-Math.clz32(bit)); word^=bit;
+          if(v!==0){const ns=t1[s]; if(ns>=0)F[nb+(ns>>5)]|=1<<(ns&31);}
+          if(v!==1){const ns=t0[s]; if(ns>=0)F[nb+(ns>>5)]|=1<<(ns&31);}}}
+      let any=0; for(let w2=0;w2<W;w2++)any|=F[nb+w2];
+      if(!any)return false;}
+    let ok=0; for(let w2=0;w2<W;w2++)ok|=F[n*W+w2]&accMask[w2];
+    if(!ok)return false;
+    for(let w2=0;w2<W;w2++)B[n*W+w2]=accMask[w2];
+    for(let i=n-1;i>=0;i--){const v=g[cells[i]]; const base=i*W, nb=(i+1)*W;
+      for(let w2=0;w2<W;w2++)B[base+w2]=0;
+      for(let wi=0;wi<W;wi++){let word=B[nb+wi];
+        while(word){const bit=word&-word; const ns=wi*32+(31-Math.clz32(bit)); word^=bit;
+          if(v!==0)for(const s of pred1[ns])B[base+(s>>5)]|=1<<(s&31);
+          if(v!==1)for(const s of pred0[ns])B[base+(s>>5)]|=1<<(s&31);}}}
+    fixes.length=0;
+    for(let i=0;i<n;i++){const ci=cells[i]; if(g[ci]!==-1)continue;
+      const base=i*W, nb=(i+1)*W; let p1=0,p0=0;
+      for(let wi=0;wi<W&&( !p1||!p0);wi++){let word=F[base+wi];
+        while(word){const bit=word&-word; const s=wi*32+(31-Math.clz32(bit)); word^=bit;
+          const s1=t1[s]; if(s1>=0&&(B[nb+(s1>>5)]>>(s1&31)&1))p1=1;
+          const s0=t0[s]; if(s0>=0&&(B[nb+(s0>>5)]>>(s0&31)&1))p0=1;}}
+      if(!p1&&!p0)return false;
+      if(p1&&!p0)fixes.push(ci,1); else if(p0&&!p1)fixes.push(ci,0);}
+    return true;
+  }
+  propagate(g,init){
+    const q=init?[...init]:this.lines.map((_,i)=>i);
+    const inq=new Uint8Array(this.lines.length);
+    for(const li of q)inq[li]=1;
+    const fixes=[]; let head=0;
+    while(head<q.length){const li=q[head++];inq[li]=0;
+      if(!this.lineExact(li,g,fixes))return false;
+      for(let k=0;k<fixes.length;k+=2){const ci=fixes[k],v=fixes[k+1];
+        if(g[ci]===-1){g[ci]=v;for(const lj of this.cellLines[ci])if(lj!==li&&!inq[lj]){q.push(lj);inq[lj]=1;}}
+        else if(g[ci]!==v)return false;}}
+    return true;
+  }
+  lineRatios(li,odds,out){
+    this.stats.lineRatios++; this.work+=0.05;
+    const L=this.lines[li],{t0,t1,acc,S,n}=L,F=this.ff,B=this.bb;
+    F.fill(0,0,(n+1)*S); B.fill(0,0,(n+1)*S);
+    F[0]=1;
+    for(let i=0;i<n;i++){const o=odds[i],p1=o/(1+o),p0=1/(1+o);
+      const base=i*S, nb=(i+1)*S;
+      for(let s=0;s<S;s++){const v=F[base+s]; if(v===0)continue;
+        const s1=t1[s]; if(s1>=0)F[nb+s1]+=v*p1;
+        const s0=t0[s]; if(s0>=0)F[nb+s0]+=v*p0;}
+      let sc=0; for(let s=0;s<S;s++)sc+=F[nb+s];
+      if(sc>0){const inv=1/sc; for(let s=0;s<S;s++)F[nb+s]*=inv;}}
+    for(let s=0;s<S;s++)B[n*S+s]=acc[s];
+    for(let i=n-1;i>=0;i--){const o=odds[i],p1=o/(1+o),p0=1/(1+o);
+      const base=i*S, nb=(i+1)*S;
+      for(let s=0;s<S;s++){let v=0;
+        const s1=t1[s]; if(s1>=0)v+=p1*B[nb+s1];
+        const s0=t0[s]; if(s0>=0)v+=p0*B[nb+s0];
+        B[base+s]=v;}
+      let sc=0; for(let s=0;s<S;s++)sc+=B[base+s];
+      if(sc>0){const inv=1/sc; for(let s=0;s<S;s++)B[base+s]*=inv;}}
+    for(let i=0;i<n;i++){let num=0,den=0; const base=i*S, nb=(i+1)*S;
+      for(let s=0;s<S;s++){const v=F[base+s]; if(v===0)continue;
+        const s1=t1[s]; if(s1>=0)num+=v*B[nb+s1];
+        const s0=t0[s]; if(s0>=0)den+=v*B[nb+s0];}
+      out[i]=den>0?num/den:1e9;}
+  }
+  bp(g,iters,damp=0.4,reset=true){
+    const N=this.w*this.h;
+    if(reset){this.rm.fill(0);this.cm.fill(0);}
+    const odds=new Float64Array(this.maxN), out=new Float64Array(this.maxN);
+    for(let it=0;it<iters;it++){this.stats.bpIters++; this.work+=1;
+      for(let li=0;li<this.lines.length;li++){
+        const L=this.lines[li], isRow=li<this.h, msg=isRow?this.cm:this.rm, tgt=isRow?this.rm:this.cm;
+        for(let i=0;i<L.n;i++){const ci=L.cells[i];
+          odds[i]=g[ci]===1?1e13:g[ci]===0?1e-13:Math.exp(msg[ci]>30?30:msg[ci]<-30?-30:msg[ci]);}
+        this.lineRatios(li,odds,out);
+        for(let i=0;i<L.n;i++){const ci=L.cells[i];
+          const nv=Math.log(out[i]>1e12?1e12:out[i]<1e-12?1e-12:out[i]);
+          tgt[ci]=damp*tgt[ci]+(1-damp)*nv;}}}
+    const belief=new Float64Array(N);
+    for(let i=0;i<N;i++)belief[i]=g[i]===1?30:g[i]===0?-30:this.rm[i]+this.cm[i];
+    return belief;
+  }
+  lineCost(li,grid,deltas){
+    this.stats.lineCost++; this.work+=0.03;
+    const L=this.lines[li],{cells,t0,t1,acc,S,n}=L,F=this.fi,B=this.bi,INF=1e9;
+    F.fill(INF,0,(n+1)*S); B.fill(INF,0,(n+1)*S);
+    F[0]=0;
+    for(let i=0;i<n;i++){const gv=grid[cells[i]]; const base=i*S,nb=(i+1)*S;
+      for(let s=0;s<S;s++){const v=F[base+s]; if(v>=INF)continue;
+        const s1=t1[s]; if(s1>=0){const nv=v+(gv===1?0:1); if(nv<F[nb+s1])F[nb+s1]=nv;}
+        const s0=t0[s]; if(s0>=0){const nv=v+(gv===0?0:1); if(nv<F[nb+s0])F[nb+s0]=nv;}}}
+    for(let s=0;s<S;s++)if(acc[s])B[n*S+s]=0;
+    for(let i=n-1;i>=0;i--){const gv=grid[cells[i]]; const base=i*S,nb=(i+1)*S;
+      for(let s=0;s<S;s++){let best=INF;
+        const s1=t1[s]; if(s1>=0){const v=(gv===1?0:1)+B[nb+s1]; if(v<best)best=v;}
+        const s0=t0[s]; if(s0>=0){const v=(gv===0?0:1)+B[nb+s0]; if(v<best)best=v;}
+        B[base+s]=best;}}
+    let total=INF; for(let s=0;s<S;s++)if(acc[s]&&F[n*S+s]<total)total=F[n*S+s];
+    if(deltas){for(let i=0;i<n;i++){const gv=grid[cells[i]]; let best=INF; const base=i*S,nb=(i+1)*S;
+      for(let s=0;s<S;s++){const T=gv===1?t0[s]:t1[s]; if(T<0)continue;
+        const v=F[base+s]+1+B[nb+T]; if(v<best)best=v;}
+      deltas[i]=best-total;}}
+    return total;
+  }
+  totalCost(grid){let t=0;for(let li=0;li<this.lines.length;li++)t+=this.lineCost(li,grid,null);return t;}
+  verify(grid){return this.totalCost(grid)===0;}
+  localSearch(grid,steps,rng){
+    const {w,h}=this, Ln=this.lines.length, N=w*h;
+    const cost=new Int32Array(Ln);
+    const deltas=this.lines.map(L=>new Int32Array(L.n));
+    let total=0;
+    for(let li=0;li<Ln;li++){cost[li]=this.lineCost(li,grid,deltas[li]);total+=cost[li];}
+    let best=total,bestG=Int8Array.from(grid);
+    const stamp=new Int32Array(N); let curStamp=0;
+    const cands=[];
+    for(let step=0;step<steps;step++){this.stats.lsSteps++; this.work+=0.01;
+      if(total===0)return{grid,total:0,steps:step};
+      // candidate cells: cells in bad lines
+      curStamp++; cands.length=0;
+      for(let li=0;li<Ln;li++){if(cost[li]===0)continue;
+        for(const ci of this.lines[li].cells)if(stamp[ci]!==curStamp){stamp[ci]=curStamp;cands.push(ci);}}
+      let bestd=1e9; const bestCells=[];
+      for(const ci of cands){const r=(ci/w)|0,c=ci%w;
+        const d=deltas[r][c]+deltas[h+c][r];
+        if(d<bestd){bestd=d;bestCells.length=0;bestCells.push(ci);}
+        else if(d===bestd)bestCells.push(ci);}
+      let ci;
+      if(bestd<=0)ci=bestCells[(rng()*bestCells.length)|0];
+      else if(rng()<0.7)ci=bestCells[(rng()*bestCells.length)|0]; // greedy-ish walk
+      else ci=cands[(rng()*cands.length)|0];
+      grid[ci]=1-grid[ci];
+      const r=(ci/w)|0,c=ci%w;
+      total-=cost[r]+cost[h+c];
+      cost[r]=this.lineCost(r,grid,deltas[r]);
+      cost[h+c]=this.lineCost(h+c,grid,deltas[h+c]);
+      total+=cost[r]+cost[h+c];
+      if(total<best){best=total;bestG=Int8Array.from(grid);}}
+    return{grid:bestG,total:best,steps};
+  }
+  components(g){
+    const {w,h}=this;
+    const parent=new Int32Array(w+h); for(let i=0;i<w+h;i++)parent[i]=i;
+    const find=x=>{while(parent[x]!==x){parent[x]=parent[parent[x]];x=parent[x];}return x;};
+    for(let r=0;r<h;r++)for(let c=0;c<w;c++)if(g[r*w+c]===-1){const a=find(r),b=find(h+c); if(a!==b)parent[a]=b;}
+    const comps=new Map();
+    for(let r=0;r<h;r++)for(let c=0;c<w;c++)if(g[r*w+c]===-1){const k=find(r); if(!comps.has(k))comps.set(k,[]); comps.get(k).push(r*w+c);}
+    return [...comps.values()].sort((a,b)=>a.length-b.length);
+  }
+  dfsComp(g,belief,budget,state,compCells,initLines){
+    state.nodes++; this.stats.dfsNodes++; this.work+=0.05;
+    if(state.nodes>budget)return null;
+    if(!this.propagate(g,initLines))return null;
+    const {w,h}=this;
+    const unk=new Int32Array(this.lines.length);
+    for(let li=0;li<this.lines.length;li++){const L=this.lines[li];let u=0;for(const ci of L.cells)if(g[ci]===-1)u++;unk[li]=u;}
+    let best=-1,bestScore=1e18;
+    for(const i of compCells){if(g[i]!==-1)continue;
+      const r=(i/w)|0,c=i%w;
+      const sc=unk[r]+unk[h+c]-2*Math.abs(belief[i]);
+      if(sc<bestScore){bestScore=sc;best=i;}}
+    if(best===-1)return g;
+    const first=belief[best]>0?1:0;
+    for(const v of [first,1-first]){
+      const g2=Int8Array.from(g); g2[best]=v;
+      const res=this.dfsComp(g2,belief,budget,state,compCells,this.cellLines[best]);
+      if(res)return res;
+      if(state.nodes>budget)return null;
+    }
+    return null;
+  }
+  dfs(g,belief,budget){
+    const state={nodes:0};
+    let cur=Int8Array.from(g);
+    if(!this.propagate(cur))return null;
+    const comps=this.components(cur);
+    for(const comp of comps){
+      const initLines=[...new Set(comp.flatMap(ci=>this.cellLines[ci]))];
+      const res=this.dfsComp(Int8Array.from(cur),belief,budget,state,comp,initLines);
+      if(!res)return null;
+      cur=res;
+      if(state.nodes>budget)return null;
+    }
+    return this.verify(cur)?cur:null;
+  }
+  lns(bestGrid,belief,dfsBudget){
+    // destroy region around bad lines, exact re-solve; expand region on failure
+    this.stats.lns++;
+    const {w,h}=this, N=w*h;
+    const costs=this.lines.map((_,li)=>this.lineCost(li,bestGrid,null));
+    let regionLines=new Set();
+    costs.forEach((c,li)=>{if(c>0)regionLines.add(li);});
+    if(regionLines.size===0)return bestGrid;
+    for(let expand=0;expand<4;expand++){
+      const g=new Int8Array(N);
+      const inRegion=new Uint8Array(N);
+      for(const li of regionLines)for(const ci of this.lines[li].cells)inRegion[ci]=1;
+      for(let i=0;i<N;i++)g[i]=inRegion[i]?-1:bestGrid[i];
+      const res=this.dfs(g,belief,dfsBudget);
+      if(res)return res;
+      // expand: add all lines crossing region cells
+      const nl=new Set(regionLines);
+      for(let i=0;i<N;i++)if(inRegion[i])for(const li of this.cellLines[i])nl.add(li);
+      if(nl.size===regionLines.size)break;
+      regionLines=nl;
+      if(regionLines.size>this.lines.length*0.8)break;
+    }
+    return null;
+  }
+}
+function mulberry32(a){return function(){a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296;}}
+function solve7(w,h,rows,cols,opts={}){
+  const S=new Solver7(w,h,rows,cols);
+  const N=w*h;
+  const workBudget=opts.workBudget?? (N>3000? 2000 : N>1500? 1200 : 600);
+  let seed=2166136261;
+  for(const cl of [...rows,...cols])for(const v of cl){seed^=v+1;seed=Math.imul(seed,16777619);}
+  const rng=mulberry32(seed>>>0);
+  const toGrid=gg=>{const o=new Int8Array(N);for(let i=0;i<N;i++)o[i]=gg[i]===1?1:0;return o;};
+  const countUnk=g=>{let u=0;for(const v of g)if(v===-1)u++;return u;};
+  const g0=new Int8Array(N).fill(-1);
+  const finish=(grid,how,extra={})=>({grid,solved:S.verify(grid),how,...extra,stats:{...S.stats},work:Math.round(S.work)});
+  if(!S.propagate(g0))return{grid:new Int8Array(N),solved:false,how:'contradiction',stats:{...S.stats},work:0};
+  if(countUnk(g0)===0)return finish(toGrid(g0),'propagate');
+  let bestGrid=toGrid(g0),bestCost=S.totalCost(bestGrid);
+  let bestBelief=null;
+  const noteRounded=(cur,belief)=>{
+    const rounded=new Int8Array(N);
+    for(let i=0;i<N;i++)rounded[i]=cur[i]!==-1?cur[i]:(belief[i]>0?1:0);
+    const c=S.totalCost(rounded);
+    if(c<bestCost){bestCost=c;bestGrid=Int8Array.from(rounded);bestBelief=belief;}
+    return{rounded,cost:c};};
+  const tryLS=(grid,steps)=>{
+    const ls=S.localSearch(Int8Array.from(grid),steps,rng);
+    if(ls.total<bestCost){bestCost=ls.total;bestGrid=Int8Array.from(ls.grid);}
+    return ls.total===0?ls.grid:null;};
+  const tryLNS=()=>{
+    if(bestCost>40||!bestBelief)return null;
+    const r=S.lns(bestGrid,bestBelief,2500);
+    return r?toGrid(r):null;};
+  if(countUnk(g0)<=80){
+    const belief=S.bp(g0,6,0.2,true);
+    const res=S.dfs(g0,belief,3000);
+    if(res)return finish(toGrid(res),'dfs-small');
+  }
+  const attempts=[
+    {bpIters:16,damp:0.2,thr:[6,4,2.5,1.5],dfs:900,ls:1200},
+    {bpIters:22,damp:0.3,thr:[8,5,3,2],dfs:900,ls:1200},
+    {bpIters:16,damp:0.15,thr:[5,3,2,1.2],dfs:1300,ls:1600},
+    {bpIters:26,damp:0.25,thr:[7,4.5,3,1.8,1.0],dfs:1300,ls:1600},
+    {bpIters:22,damp:0.35,thr:[9,6,4,2.5,1.5],dfs:1800,ls:2000},
+  ];
+  for(let a=0;a<attempts.length;a++){
+    if(S.work>workBudget)break;
+    const cfg=attempts[a];
+    let cur=Int8Array.from(g0);
+    let belief=S.bp(cur,cfg.bpIters,cfg.damp,true);
+    let{rounded,cost}=noteRounded(cur,belief);
+    if(cost===0)return finish(rounded,`bp-round-a${a}`);
+    if(cost<=40){const r=tryLS(rounded,cfg.ls);if(r)return finish(r,`bp+ls-a${a}`); const l=tryLNS(); if(l)return finish(l,`lns-a${a}`);}
+    let failed=false;
+    for(let round=0;round<cfg.thr.length;round++){
+      if(S.work>workBudget){failed=true;break;}
+      const snapshot=Int8Array.from(cur);
+      const thr=cfg.thr[round];
+      let fixed=0;
+      for(let i=0;i<N;i++)if(cur[i]===-1&&Math.abs(belief[i])>thr){cur[i]=belief[i]>0?1:0;fixed++;}
+      if(fixed===0)continue;
+      if(!S.propagate(cur)){
+        const res=S.dfs(snapshot,belief,cfg.dfs);
+        if(res)return finish(toGrid(res),`dfs-contra-a${a}`);
+        failed=true;break;
+      }
+      const u=countUnk(cur);
+      if(u===0){const o=toGrid(cur);if(S.verify(o))return finish(o,`decimate-full-a${a}`);failed=true;break;}
+      if(u<=800){
+        const b2=S.bp(cur,6,0.2,false);
+        const res=S.dfs(cur,b2,cfg.dfs);
+        if(res)return finish(toGrid(res),`decimate+dfs-a${a}`,{round});
+        const res2=S.dfs(snapshot,belief,cfg.dfs);
+        if(res2)return finish(toGrid(res2),`dfs-snapshot-a${a}`);
+        failed=true;break;
+      }
+      belief=S.bp(cur,10,cfg.damp,false);
+      ({rounded,cost}=noteRounded(cur,belief));
+      if(cost===0)return finish(rounded,`bp-round2-a${a}`);
+      if(cost<=40){const r=tryLS(rounded,cfg.ls);if(r)return finish(r,`bp+ls2-a${a}`); const l=tryLNS(); if(l)return finish(l,`lns2-a${a}`);}
+    }
+    const r=tryLS(bestGrid,2200);
+    if(r)return finish(r,`ls-between-a${a}`);
+    const l=tryLNS(); if(l)return finish(l,`lns-between-a${a}`);
+  }
+  // ILS: perturb bad-line cells of best, LS, LNS
+  for(let rs=0;rs<10&&S.work<=workBudget;rs++){
+    const start=Int8Array.from(bestGrid);
+    const costs=S.lines.map((_,li)=>S.lineCost(li,start,null));
+    const badCells=[];
+    costs.forEach((c,li)=>{if(c>0)for(const ci of S.lines[li].cells)badCells.push(ci);});
+    const k=Math.min(badCells.length,4+rs*3);
+    for(let j=0;j<k;j++){const ci=badCells[(rng()*badCells.length)|0];start[ci]=1-start[ci];}
+    const r=tryLS(start,2600);
+    if(r)return finish(r,'ils',{rs});
+    const l=tryLNS(); if(l)return finish(l,'lns-ils',{rs});
+  }
+  return{grid:bestGrid,solved:false,how:'fallback',bestCost,stats:{...S.stats},work:Math.round(S.work)};
+}
+// ---- entry IO ----
+function parsePuzzle(text){
+  const t=text.split('\n');
+  const [w,h]=t[0].split(' ').map(Number);
+  const rows=[],cols=[];
+  for(let i=0;i<h;i++){const v=t[1+i].split(' ').map(Number);rows.push(v.length===1&&v[0]===0?[]:v);}
+  for(let i=0;i<w;i++){const v=t[1+h+i].split(' ').map(Number);cols.push(v.length===1&&v[0]===0?[]:v);}
+  return {w,h,rows,cols};
+}
+const I=process.env.MAKEFUN_INPUT_DIR??'/input';
+const O=process.env.MAKEFUN_OUTPUT_DIR??'/output';
+for(const id of readdirSync(I).sort()){
+  const {w,h,rows,cols}=parsePuzzle(readFileSync(join(I,id,'puzzle.txt'),'utf8'));
+  let grid;
+  try{ grid=solve7(w,h,rows,cols).grid; }
+  catch(e){ grid=new Int8Array(w*h); }
+  const lines=[];
+  for(let r=0;r<h;r++){let s='';for(let c=0;c<w;c++)s+=grid[r*w+c]?'#':'.';lines.push(s);}
+  mkdirSync(join(O,id),{recursive:true});
+  writeFileSync(join(O,id,'solution.txt'),lines.join('\n')+'\n');
+}
